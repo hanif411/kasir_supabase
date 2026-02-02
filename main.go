@@ -41,8 +41,18 @@ func main() {
 	productService := services.NewProductService(productRepo)
 	productHandler := handlers.NewProductHandler(productService)
 
+	categoryRepo := repositories.NewCategoryRepository(db)
+	categoryService := services.NewCategoryService(categoryRepo)
+	categoryHandler := handlers.NewCategoryHandler(categoryService)
+
 	http.HandleFunc("/api/produk", productHandler.HandleProducts)
 	http.HandleFunc("/api/produk/", productHandler.HandleProductByID)
+
+	http.HandleFunc("GET /api/v1/categories", categoryHandler.GetAllCategory)
+	http.HandleFunc("POST /api/v1/categories", categoryHandler.CreateCategory)
+	http.HandleFunc("GET /api/v1/categories/{id}", categoryHandler.GetCategoryById)
+	http.HandleFunc("PUT /api/v1/categories/{id}", categoryHandler.UpdateCategory)
+	http.HandleFunc("DELETE /api/v1/categories/{id}", categoryHandler.DeleteCategory)
 
 	log.Fatal(http.ListenAndServe(addr, nil))
 }
